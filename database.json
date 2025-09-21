@@ -1,0 +1,68 @@
+{
+    "Glucose": {
+        "unit": "mg/dL",
+        "ranges": { "Normal": [70, 99], "Prediabetes": [100, 125], "High (Diabetes Risk)": [126, 500] },
+        "interpretation": { "Normal": "Your glucose level is in the normal range.", "Prediabetes": "Your glucose level is in the prediabetes range.", "High (Diabetes Risk)": "Your glucose is high, indicating a significant risk for diabetes." },
+        "recommendation": { "Prediabetes": "Focus on a balanced diet and increase physical activity.", "High (Diabetes Risk)": "Please consult a doctor immediately for evaluation." },
+        "abnormality_diseases": { "Prediabetes": ["Type 2 Diabetes"], "High (Diabetes Risk)": ["Diabetes Mellitus", "Hyperglycemia"] }
+    },
+    "Vitamin D": {
+        "unit": "ng/mL",
+        "ranges": { "Deficient": [0, 19], "Insufficient": [20, 29], "Normal": [30, 100] },
+        "interpretation": { "Deficient": "Your Vitamin D level is very low (deficient).", "Insufficient": "Your Vitamin D level is insufficient.", "Normal": "Your Vitamin D level is optimal." },
+        "recommendation": { "Deficient": "Medical consultation is recommended for supplementation.", "Insufficient": "Increase Vitamin D intake through sunlight or supplements." },
+        "symptom_correlation": { "Deficient": ["fatigue", "bone pain"], "Insufficient": ["fatigue"] },
+        "abnormality_diseases": { "Deficient": ["Osteoporosis", "Rickets (in children)", "Osteomalacia (in adults)"] }
+    },
+    "TSH": {
+        "unit": "mIU/L",
+        "ranges": { "Normal": [0.4, 4.0], "High (Hypothyroidism Risk)": [4.1, 100] },
+        "interpretation": { "Normal": "Your TSH level is normal.", "High (Hypothyroidism Risk)": "Your TSH is high, which may indicate an underactive thyroid." },
+        "recommendation": { "High (Hypothyroidism Risk)": "Consult a doctor for thyroid evaluation." },
+        "symptom_correlation": { "High (Hypothyroidism Risk)": ["fatigue", "weight gain"] },
+        "abnormality_diseases": { "High (Hypothyroidism Risk)": ["Hypothyroidism"] }
+    },
+    "Iron": {
+        "unit": "µg/dL",
+        "ranges": { "Low (Anemia Risk)": [0, 59], "Normal": [60, 170] },
+        "interpretation": { "Low (Anemia Risk)": "Your iron level is low.", "Normal": "Your iron level is normal." },
+        "recommendation": { "Low (Anemia Risk)": "Increase intake of iron-rich foods. Consult a doctor if you feel persistent fatigue." },
+        "symptom_correlation": { "Low (Anemia Risk)": ["fatigue", "dizziness"] },
+        "abnormality_diseases": { "Low (Anemia Risk)": ["Iron-Deficiency Anemia"] }
+    },
+    "White Blood Cells": {
+        "unit": "K/uL",
+        "ranges": { "Low (Leukopenia)": [0, 4.4], "Normal": [4.5, 11.0], "High (Leukocytosis)": [11.1, 30.0] },
+        "interpretation": { "Low (Leukopenia)": "Your WBC count is low.", "Normal": "Your WBC count is normal.", "High (Leukocytosis)": "Your WBC count is high, often indicating an infection." },
+        "recommendation": { "Low (Leukopenia)": "Consult a doctor. Practice good hygiene.", "High (Leukocytosis)": "Consult a doctor to identify the underlying cause." },
+        "abnormality_diseases": { "Low (Leukopenia)": ["Leukopenia (Weakened Immune System)"], "High (Leukocytosis)": ["Leukocytosis (Infection or Inflammation)"] }
+    },
+    "Hemoglobin": {
+        "unit": "g/dL",
+        "ranges": {
+            "Male": { "Low (Anemia)": [0, 13.4], "Normal": [13.5, 17.5], "High": [17.6, 25.0] },
+            "Female": { "Low (Anemia)": [0, 11.9], "Normal": [12.0, 15.5], "High": [15.6, 25.0] }
+        },
+        "interpretation": { "Low (Anemia)": "Your hemoglobin is low, a key indicator of anemia.", "Normal": "Your hemoglobin level is normal.", "High": "Your hemoglobin is high." },
+        "recommendation": { "Low (Anemia)": "Consult a doctor. Consider increasing intake of iron and B12.", "High": "Consult a doctor to investigate the cause." },
+        "symptom_correlation": { "Low (Anemia)": ["fatigue", "dizziness", "shortness of breath"] },
+        "abnormality_diseases": { "Low (Anemia)": ["Anemia"], "High": ["Polycythemia Vera", "Dehydration"] }
+    },
+    "Red Blood Cells": {
+        "unit": "M/uL",
+        "ranges": {
+            "Male": { "Low": [0, 4.49], "Normal": [4.5, 5.9], "High": [5.91, 10.0] },
+            "Female": { "Low": [0, 4.09], "Normal": [4.1, 5.1], "High": [5.11, 10.0] }
+        },
+        "interpretation": { "Low": "A low RBC count can be a sign of anemia.", "Normal": "Your RBC count is normal.", "High": "A high RBC count can be a sign of dehydration." },
+        "recommendation": { "Low": "Consult a doctor for further evaluation.", "High": "Consult a doctor for further evaluation." },
+        "abnormality_diseases": { "Low": ["Anemia", "Nutritional Deficiency"], "High": ["Dehydration", "Polycythemia Vera"] }
+    },
+    "Platelets": {
+        "unit": "K/uL",
+        "ranges": { "Low (Thrombocytopenia)": [0, 149], "Normal": [150, 450], "High (Thrombocytosis)": [451, 1000] },
+        "interpretation": { "Low (Thrombocytopenia)": "Your platelet count is low.", "Normal": "Your platelet count is normal.", "High (Thrombocytosis)": "Your platelet count is high." },
+        "recommendation": { "Low (Thrombocytopenia)": "Consult a doctor immediately.", "High (Thrombocytosis)": "Consult a doctor for evaluation." },
+        "abnormality_diseases": { "Low (Thrombocytopenia)": ["Thrombocytopenia (Increased Bleeding Risk)"], "High (Thrombocytosis)": ["Thrombocytosis (Increased Clotting Risk)"] }
+    }
+}

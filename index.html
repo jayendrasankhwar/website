@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Report Insight Engine</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f4f7f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h1, h2 { color: #1a253c; text-align: center; }
+
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 5px; color: #555; font-weight: bold; }
+        .form-group input, .form-group select { padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        .full-width { grid-column: 1 / -1; }
+
+        button { display: block; width: 100%; padding: 15px; background-color: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.2s; margin-top: 10px; }
+        button:hover { background-color: #0056b3; }
+
+        .report-header { text-align: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .dashboard-section { margin-top: 30px; }
+        .card, .symptom-card, .risk-card { border-left: 5px solid #ccc; background: #fafafa; border-radius: 8px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .risk-card { border-color: #dc3545; background-color: #fbebee; } .risk-card ul { padding-left: 20px; margin: 0; }
+        .symptom-card { border-color: #6c757d; }
+        .card h3 { margin-top: 0; }
+        .card-status { font-weight: bold; padding: 4px 8px; border-radius: 4px; color: white; display: inline-block; }
+        .status-Normal { border-color: #28a745; } .status-Normal .card-status { background-color: #28a745; }
+        .status-Low, .status-Prediabetes, .status-Insufficient, .status-Low-Anemia-Risk, .status-Low-Leukopenia, .status-Low-Anemia, .status-Low-Thrombocytopenia { border-color: #ffc107; } .status-Low .card-status, .status-Prediabetes .card-status, .status-Insufficient .card-status, .status-Low-Anemia-Risk .card-status, .status-Low-Leukopenia .card-status, .status-Low-Anemia .card-status, .status-Low-Thrombocytopenia .card-status { background-color: #ffc107; color: #333;}
+        .status-High, .status-High-Diabetes-Risk, .status-Deficient, .status-High-Hypothyroidism-Risk, .status-High-Leukocytosis, .status-High-Polycythemia, .status-High-Thrombocytosis { border-color: #dc3545; } .status-High .card-status, .status-High-Diabetes-Risk .card-status, .status-Deficient .card-status, .status-High-Hypothyroidism-Risk .card-status, .status-High-Leukocytosis .card-status, .status-High-Polycythemia .card-status, .status-High-Thrombocytosis .card-status { background-color: #dc3545; }
+
+        .deceased-message { text-align: center; padding: 60px 0; }
+        .deceased-message h1 { font-size: 4em; color: #dc3545; margin: 0; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Health Report Insight Engine v2.0 🩺</h1>
+        <p>Enter the patient's information and blood report values below to get a detailed analysis.</p>
+
+        <form id="reportForm" class="full-width">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="e.g., Jane Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" placeholder="e.g., 35" required>
+            </div>
+             <div class="form-group full-width">
+                <label for="gender">Gender</label>
+                <select id="gender" required>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="wbc">White Blood Cells (K/uL)</label>
+                <input type="number" id="wbc" name="White Blood Cells" step="any" placeholder="e.g., 7.5">
+            </div>
+             <div class="form-group">
+                <label for="rbc">Red Blood Cells (M/uL)</label>
+                <input type="number" id="rbc" name="Red Blood Cells" step="any" placeholder="e.g., 4.5">
+            </div>
+            <div class="form-group">
+                <label for="hemoglobin">Hemoglobin (g/dL)</label>
+                <input type="number" id="hemoglobin" name="Hemoglobin" step="any" placeholder="e.g., 14.0">
+            </div>
+            <div class="form-group">
+                <label for="platelets">Platelets (K/uL)</label>
+                <input type="number" id="platelets" name="Platelets" step="any" placeholder="e.g., 250">
+            </div>
+            <div class="form-group">
+                <label for="glucose">Glucose (mg/dL)</label>
+                <input type="number" id="glucose" name="Glucose" step="any" placeholder="e.g., 95">
+            </div>
+            <div class="form-group">
+                <label for="vitamin-d">Vitamin D (ng/mL)</label>
+                <input type="number" id="vitamin-d" name="Vitamin D" step="any" placeholder="e.g., 25">
+            </div>
+            <div class="form-group">
+                <label for="tsh">TSH (mIU/L)</label>
+                <input type="number" id="tsh" name="TSH" step="any" placeholder="e.g., 3.1">
+            </div>
+            <div class="form-group">
+                <label for="iron">Iron (µg/dL)</label>
+                <input type="number" id="iron" name="Iron" step="any" placeholder="e.g., 80">
+            </div>
+            <div class="form-group full-width">
+                <label for="symptoms">Symptoms (comma-separated)</label>
+                <input type="text" id="symptoms" placeholder="e.g., fatigue, dizziness, weight gain">
+            </div>
+
+            <button type="submit" class="full-width">Analyze My Report</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+    <script>
+        document.getElementById('reportForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p style="text-align:center;">Analyzing your report...</p>';
+
+            const biomarkers = [];
+            const biomarkerInputs = document.querySelectorAll('#reportForm input[type="number"]');
+            biomarkerInputs.forEach(input => {
+                if (input.value && input.id !== 'age') {
+                    biomarkers.push({ name: input.name, value: parseFloat(input.value) });
+                }
+            });
+
+            const symptomsInput = document.getElementById('symptoms').value;
+            const symptoms = symptomsInput ? symptomsInput.split(',').map(s => s.trim()) : [];
+            const gender = document.getElementById('gender').value;
+
+            const payload = { gender: gender, symptoms: symptoms, biomarkers: biomarkers };
+
+            try {
+                const response = await fetch('/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+                const resultData = await response.json();
+                displayResults(resultData);
+            } catch (error) {
+                resultsDiv.innerHTML = `<p style="color:red; text-align:center;"><strong>Error:</strong> ${error.message}.</p>`;
+            }
+        });
+
+        function displayResults(data) {
+            const resultsDiv = document.getElementById('results');
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+
+            if (data.isDeceased) {
+                resultsDiv.innerHTML = `
+                    <div class="report-header"><h2>Final Analysis for ${name}, Age ${age}</h2></div>
+                    <div class="deceased-message"><h1>UR DEAD</h1></div>
+                `;
+                return;
+            }
+
+            resultsDiv.innerHTML = `<div class="report-header"><h2>Analysis for ${name}, Age ${age}</h2></div>`;
+
+            if (data.riskAnalysis && data.riskAnalysis.length > 0) {
+                let risksHTML = '<div class="dashboard-section"><h2>Potential Health Risks & Associated Diseases</h2><div class="risk-card"><ul>';
+                const uniqueRisks = [...new Set(data.riskAnalysis)];
+                uniqueRisks.forEach(risk => { risksHTML += `<li>${risk}</li>`; });
+                risksHTML += '</ul></div></div>';
+                resultsDiv.innerHTML += risksHTML;
+            }
+
+            if (data.symptomAnalysis && data.symptomAnalysis.length > 0) {
+                let insightsHTML = '<div class="dashboard-section"><h2>Symptom Insights</h2>';
+                data.symptomAnalysis.forEach(insight => { insightsHTML += `<div class="symptom-card"><p>${insight}</p></div>`; });
+                insightsHTML += '</div>';
+                resultsDiv.innerHTML += insightsHTML;
+            }
+
+            if (data.analysisResults && data.analysisResults.length > 0) {
+                let biomarkersHTML = '<div class="dashboard-section"><h2>Biomarker Analysis</h2>';
+                data.analysisResults.forEach(marker => {
+                    const statusClass = marker.status.replace(/[\s()]/g, '-');
+                    let recommendationHTML = marker.recommendation ? `<p><strong>Actionable Recommendation:</strong> ${marker.recommendation}</p>` : '';
+                    biomarkersHTML += `<div class="card status-${statusClass}"><h3>${marker.name}: ${marker.value} ${marker.unit}</h3><p><strong>Status:</strong> <span class="card-status">${marker.status}</span></p><p>${marker.interpretation}</p>${recommendationHTML}</div>`;
+                });
+                biomarkersHTML += '</div>';
+                resultsDiv.innerHTML += biomarkersHTML;
+            }
+        }
+    </script>
+</body>
+</html>
